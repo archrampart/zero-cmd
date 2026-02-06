@@ -1,0 +1,187 @@
+/* ============================================================
+   FLIPPER COMMANDER - Visual Effects
+   Scanlines, glitch, glow, animations
+   ============================================================ */
+
+/* --- Scanlines Overlay --- */
+.scanlines::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		0deg,
+		transparent,
+		transparent 2px,
+		rgba(0, 0, 0, 0.08) 2px,
+		rgba(0, 0, 0, 0.08) 4px
+	);
+	pointer-events: none;
+	z-index: 10;
+}
+
+/* --- Glitch Effect --- */
+.glitch {
+	position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+	content: attr(data-text);
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+}
+
+.glitch:hover::before {
+	animation: glitch-1 0.3s ease-in-out;
+	color: var(--color-danger);
+	opacity: 0.8;
+	clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+}
+
+.glitch:hover::after {
+	animation: glitch-2 0.3s ease-in-out 0.05s;
+	color: var(--color-info);
+	opacity: 0.8;
+	clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-1 {
+	0% { transform: translate(0); }
+	20% { transform: translate(-3px, 2px); }
+	40% { transform: translate(3px, -1px); }
+	60% { transform: translate(-2px, -2px); }
+	80% { transform: translate(2px, 1px); }
+	100% { transform: translate(0); }
+}
+
+@keyframes glitch-2 {
+	0% { transform: translate(0); }
+	20% { transform: translate(2px, -2px); }
+	40% { transform: translate(-3px, 1px); }
+	60% { transform: translate(1px, 2px); }
+	80% { transform: translate(-2px, -1px); }
+	100% { transform: translate(0); }
+}
+
+/* --- Glow Text --- */
+.glow-text {
+	text-shadow:
+		0 0 4px currentColor,
+		0 0 8px currentColor,
+		0 0 16px currentColor;
+}
+
+/* --- Glow Border --- */
+.glow-border {
+	box-shadow: 0 0 10px rgba(0, 255, 65, 0.1);
+	animation: border-pulse 3s ease-in-out infinite;
+}
+
+@keyframes border-pulse {
+	0%, 100% { box-shadow: 0 0 5px rgba(0, 255, 65, 0.05); }
+	50% { box-shadow: 0 0 15px rgba(0, 255, 65, 0.15); }
+}
+
+/* --- Fade In --- */
+.fade-in {
+	animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Loading Dots --- */
+.loading-dots::after {
+	content: '';
+	animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+	0% { content: ''; }
+	25% { content: '.'; }
+	50% { content: '..'; }
+	75% { content: '...'; }
+	100% { content: ''; }
+}
+
+/* --- Typing Cursor --- */
+.cursor-blink::after {
+	content: '_';
+	animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0; }
+}
+
+/* --- Matrix Rain Background (optional, for hero sections) --- */
+.matrix-bg {
+	position: relative;
+	overflow: hidden;
+}
+
+.matrix-bg::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		transparent 0%,
+		rgba(0, 255, 65, 0.02) 50%,
+		transparent 100%
+	);
+	animation: matrix-scroll 8s linear infinite;
+	pointer-events: none;
+}
+
+@keyframes matrix-scroll {
+	from { transform: translateY(-100%); }
+	to { transform: translateY(100%); }
+}
+
+/* --- Flicker Effect (for status indicators) --- */
+.flicker {
+	animation: flicker 4s linear infinite;
+}
+
+@keyframes flicker {
+	0%, 100% { opacity: 1; }
+	3% { opacity: 0.4; }
+	6% { opacity: 1; }
+	7% { opacity: 0.4; }
+	8% { opacity: 1; }
+	55% { opacity: 1; }
+	56% { opacity: 0.6; }
+	57% { opacity: 1; }
+}
+
+/* --- Screen CRT Effect --- */
+.crt-screen {
+	position: relative;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.crt-screen::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		rgba(18, 16, 16, 0) 50%,
+		rgba(0, 0, 0, 0.1) 50%
+	);
+	background-size: 100% 4px;
+	pointer-events: none;
+}
+
+.crt-screen canvas {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}

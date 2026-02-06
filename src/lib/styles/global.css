@@ -1,0 +1,317 @@
+/* ============================================================
+   FLIPPER COMMANDER - Hacker Terminal Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+/* --- CSS Custom Properties --- */
+:root {
+	/* Colors */
+	--color-bg: #0a0a0f;
+	--color-bg-elevated: #0f0f18;
+	--color-bg-card: #12121e;
+	--color-bg-hover: #1a1a2e;
+	--color-border: #1e1e35;
+	--color-border-glow: rgba(0, 255, 65, 0.2);
+
+	--color-primary: #00ff41;
+	--color-primary-dim: #00cc33;
+	--color-primary-glow: rgba(0, 255, 65, 0.15);
+	--color-secondary: #ff9500;
+	--color-secondary-dim: #cc7700;
+	--color-info: #00d4ff;
+	--color-danger: #ff0040;
+	--color-danger-dim: #cc0033;
+	--color-warning: #ffcc00;
+
+	--color-text: #c0c0d0;
+	--color-text-dim: #606080;
+	--color-text-bright: #e0e0f0;
+
+	/* Typography */
+	--font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+	--font-size-xxl: 28px;
+	--font-size-xl: 22px;
+	--font-size-lg: 16px;
+	--font-size-base: 13px;
+	--font-size-sm: 12px;
+	--font-size-xs: 10px;
+
+	/* Spacing */
+	--spacing-xs: 4px;
+	--spacing-sm: 8px;
+	--spacing-md: 16px;
+	--spacing-lg: 24px;
+	--spacing-xl: 40px;
+
+	/* Borders */
+	--radius-sm: 3px;
+	--radius-md: 6px;
+	--radius-lg: 10px;
+
+	/* Sidebar */
+	--sidebar-width: 220px;
+	--header-height: 48px;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: var(--font-size-base);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	font-family: var(--font-family);
+	background-color: var(--color-bg);
+	color: var(--color-text);
+	line-height: 1.6;
+	overflow: hidden;
+	height: 100vh;
+	/* Grid background applied directly — avoids pseudo-element stacking issues in Opera */
+	background-image:
+		linear-gradient(rgba(0, 255, 65, 0.02) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px);
+	background-size: 40px 40px;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-primary-dim);
+}
+
+/* --- Selection --- */
+::selection {
+	background: var(--color-primary-glow);
+	color: var(--color-primary);
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-family);
+	font-weight: 700;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+a {
+	color: var(--color-primary);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+	text-shadow: 0 0 8px var(--color-primary-glow);
+}
+
+/* --- Buttons --- */
+button {
+	font-family: var(--font-family);
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	padding: var(--spacing-sm) var(--spacing-md);
+	background: transparent;
+	color: var(--color-primary);
+	border: 1px solid var(--color-primary-dim);
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+	transition: all 0.2s ease;
+	outline: none;
+}
+
+button:hover:not(:disabled) {
+	background: var(--color-primary-glow);
+	box-shadow: 0 0 12px rgba(0, 255, 65, 0.2);
+	text-shadow: 0 0 6px var(--color-primary);
+}
+
+button:active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+button:disabled {
+	opacity: 0.3;
+	cursor: not-allowed;
+}
+
+button.filled {
+	background: var(--color-primary-glow);
+	border-color: var(--color-primary);
+}
+
+button.danger {
+	color: var(--color-danger);
+	border-color: var(--color-danger-dim);
+}
+
+button.danger:hover:not(:disabled) {
+	background: rgba(255, 0, 64, 0.15);
+	box-shadow: 0 0 12px rgba(255, 0, 64, 0.2);
+}
+
+button.secondary {
+	color: var(--color-secondary);
+	border-color: var(--color-secondary-dim);
+}
+
+button.secondary:hover:not(:disabled) {
+	background: rgba(255, 149, 0, 0.15);
+}
+
+/* --- Inputs --- */
+input, select, textarea {
+	font-family: var(--font-family);
+	font-size: var(--font-size-sm);
+	padding: var(--spacing-sm) var(--spacing-md);
+	background: var(--color-bg);
+	color: var(--color-text);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	outline: none;
+	transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+	border-color: var(--color-primary-dim);
+	box-shadow: 0 0 8px rgba(0, 255, 65, 0.1);
+}
+
+input::placeholder {
+	color: var(--color-text-dim);
+}
+
+/* --- Cards --- */
+.card {
+	background: var(--color-bg-card);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	padding: var(--spacing-md);
+	transition: border-color 0.2s;
+}
+
+.card:hover {
+	border-color: var(--color-border-glow);
+}
+
+/* --- Tables --- */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--font-size-sm);
+}
+
+th {
+	text-align: left;
+	padding: var(--spacing-sm) var(--spacing-md);
+	color: var(--color-text-dim);
+	font-size: var(--font-size-xs);
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	border-bottom: 1px solid var(--color-border);
+}
+
+td {
+	padding: var(--spacing-sm) var(--spacing-md);
+	border-bottom: 1px solid rgba(30, 30, 53, 0.5);
+}
+
+tr:hover td {
+	background: var(--color-bg-hover);
+}
+
+/* --- Status Indicators --- */
+.status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	display: inline-block;
+}
+
+.status-dot.connected {
+	background: var(--color-primary);
+	box-shadow: 0 0 8px var(--color-primary);
+	animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.status-dot.connecting, .status-dot.handshaking {
+	background: var(--color-secondary);
+	animation: pulse-glow-amber 1s ease-in-out infinite;
+}
+
+.status-dot.disconnected {
+	background: var(--color-text-dim);
+}
+
+.status-dot.error {
+	background: var(--color-danger);
+	box-shadow: 0 0 8px var(--color-danger);
+}
+
+@keyframes pulse-glow {
+	0%, 100% { box-shadow: 0 0 4px var(--color-primary); }
+	50% { box-shadow: 0 0 12px var(--color-primary); }
+}
+
+@keyframes pulse-glow-amber {
+	0%, 100% { box-shadow: 0 0 4px var(--color-secondary); }
+	50% { box-shadow: 0 0 12px var(--color-secondary); }
+}
+
+/* --- Utility Classes --- */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-info { color: var(--color-info); }
+.text-danger { color: var(--color-danger); }
+.text-warning { color: var(--color-warning); }
+.text-dim { color: var(--color-text-dim); }
+.text-bright { color: var(--color-text-bright); }
+
+.text-xxl { font-size: var(--font-size-xxl); }
+.text-xl { font-size: var(--font-size-xl); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-xs { font-size: var(--font-size-xs); }
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.mt-xs { margin-top: var(--spacing-xs); }
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mt-xl { margin-top: var(--spacing-xl); }
+
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.flex-1 { flex: 1; }
